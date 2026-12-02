@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sourcefate-fetch"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pyvo==1.8.1", "pyarrow==22.0.0"]
+license = "GPL-3.0-only"
+
+[project.scripts]
+sourcefate-fetch = "sourcefate_fetch.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sourcefate_fetch"]

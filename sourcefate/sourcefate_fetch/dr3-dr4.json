@@ -1,0 +1,7 @@
+{
+  "id": "dr3-dr4",
+  "releases": ["DR3", "DR4"],
+  "schemas": ["gaiadr3", "gaiadr4"],
+  "epochs": [2016, 2017.5],
+  "primary": "verified-probable"
+}

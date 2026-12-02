@@ -1,0 +1,12 @@
+{
+  "id": "dr2-dr3",
+  "releases": ["DR2", "DR3"],
+  "schemas": ["gaiadr2", "gaiadr3"],
+  "epochs": [2015.5, 2016],
+  "primary": "nearest",
+  "roles": {
+    "a": {"table": "gaiadr2.gaia_source", "columns": {"id":"source_id","ra":"ra","dec":"dec","parallax":"parallax","parallax_error":"parallax_error","pmra":"pmra","pmra_error":"pmra_error","pmdec":"pmdec","pmdec_error":"pmdec_error","g":"phot_g_mean_mag","color":"bp_rp"}},
+    "b": {"table": "gaiadr3.gaia_source", "columns": {"id":"source_id","ra":"ra","dec":"dec","parallax":"parallax","parallax_error":"parallax_error","pmra":"pmra","pmra_error":"pmra_error","pmdec":"pmdec","pmdec_error":"pmdec_error","g":"phot_g_mean_mag","color":"bp_rp","ruwe":"ruwe"}},
+    "links": {"table": "gaiadr3.dr2_neighbourhood", "columns": {"a_id":"dr2_source_id","b_id":"dr3_source_id","angular_distance":"angular_distance","magnitude_difference":"magnitude_difference","propagated":"proper_motion_propagation"}}
+  }
+}
