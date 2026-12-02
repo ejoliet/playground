@@ -1,5 +1,5 @@
 [
   {"id":"beehive","name":"Beehive Cluster","short":"Beehive","target":"M44 · Cancer","ra":130.10,"dec":19.67,"radius":0.32,"story":"A nearby open cluster makes small shifts in parallax and proper motion easier to inspect."},
-  {"id":"omega-cen","name":"Omega Centauri","short":"Omega Cen","target":"NGC 5139 · Centaurus","ra":201.697,"dec":-47.4795,"radius":0.06,"story":"In a globular cluster core, neighbouring sources can share complicated catalog histories."},
+  {"id":"omega-cen","name":"Omega Centauri","short":"Omega Cen","target":"NGC 5139 · Centaurus","ra":201.697,"dec":-47.4795,"radius":0.03,"story":"In a globular cluster core, neighbouring sources can share complicated catalog histories."},
   {"id":"ngp","name":"North Galactic Pole","short":"Galactic pole","target":"High-latitude control","ra":192.85948,"dec":27.12825,"radius":0.5,"story":"A sparse high-latitude field puts the focus on small changes among stable source IDs."}
 ]
