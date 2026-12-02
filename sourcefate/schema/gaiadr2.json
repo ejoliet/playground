@@ -1,0 +1,4627 @@
+{
+  "schema": "gaiadr2",
+  "tables": [
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "description": "Main catalogue"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "description": "Solar System object observations"
+    },
+    {
+      "table_name": "gaiadr2.sso_source",
+      "description": "Solar System objects related data"
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "description": "Cepheid stars"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_class_definition",
+      "description": "Detailed description of variable classes"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_definition",
+      "description": "Description of all classifiers"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_result",
+      "description": "Variability classification results"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "description": "Long period variables"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "description": "Rotation Modulation"
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "description": "RR Lyrae stars"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "description": "Short timescale sources"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "description": "Statistical parameters of time series"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "description": "Calibrated FoV transit photometry"
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "description": "Allwise best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "description": "Allwise neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "description": "APASS DR9 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "description": "APASS DR9 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "description": "GSC2.3 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "description": "GSC2.3 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_best_neighbour",
+      "description": "Hipparcos-2 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_neighbourhood",
+      "description": "Hipparcos-2 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "description": "Pan-STARRS1 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_neighbourhood",
+      "description": "Pan-STARRS1 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "description": "PPMXL best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "description": "PPMXL neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "description": "RAVE DR5 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "description": "RAVE DR5 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "description": "SDSS DR9 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "description": "SDSS DR9 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "description": "2MASS best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "description": "2MASS neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "description": "Tycho-2 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "description": "Tycho-2 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "description": "URAT-1 best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "description": "URAT-1 neighbourhood"
+    },
+    {
+      "table_name": "gaiadr2.aux_allwise_agn_gdr2_cross_id",
+      "description": "Gaia DR2 celestial reference frame sources"
+    },
+    {
+      "table_name": "gaiadr2.aux_iers_gdr2_cross_id",
+      "description": "Gaia DR2 celestial reference frame sources"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "description": "Orbital fit residuals"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "description": "Orbit auxiliary information"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "designation",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.id;meta.main",
+      "description": "Unique source designation (unique across all Data Releases)"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique source identifier (unique within a particular Data Release)"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "random_index",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "Random index used to select subsets"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ref_epoch",
+      "datatype": "double",
+      "unit": "Time[Julian Years]",
+      "ucd": "meta.ref;time.epoch",
+      "description": "Reference epoch"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ra",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.eq.ra;meta.main",
+      "description": "Right ascension"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ra_error",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "stat.error;pos.eq.ra",
+      "description": "Standard error of right ascension"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "dec",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.eq.dec;meta.main",
+      "description": "Declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "dec_error",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "stat.error;pos.eq.dec",
+      "description": "Standard error of declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "parallax",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "pos.parallax",
+      "description": "Parallax"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "parallax_error",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "stat.error;pos.parallax",
+      "description": "Standard error of parallax"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "parallax_over_error",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "Parallax divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "pmra",
+      "datatype": "double",
+      "unit": "Angular Velocity[mas/year]",
+      "ucd": "pos.pm;pos.eq.ra",
+      "description": "Proper motion in right ascension direction"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "pmra_error",
+      "datatype": "double",
+      "unit": "Angular Velocity[mas/year]",
+      "ucd": "stat.error;pos.pm;pos.eq.ra",
+      "description": "Standard error of proper motion in right ascension direction"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "pmdec",
+      "datatype": "double",
+      "unit": "Angular Velocity[mas/year]",
+      "ucd": "pos.pm;pos.eq.dec",
+      "description": "Proper motion in declination direction"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "pmdec_error",
+      "datatype": "double",
+      "unit": "Angular Velocity[mas/year]",
+      "ucd": "stat.error;pos.pm;pos.eq.dec",
+      "description": "Standard error of proper motion in declination direction"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ra_dec_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.ra;pos.eq.dec",
+      "description": "Correlation between right ascension and declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ra_parallax_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.ra;pos.parallax",
+      "description": "Correlation between right ascension and parallax"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ra_pmra_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.ra;pos.pm;pos.eq.ra",
+      "description": "Correlation between right ascension and proper motion in right ascension"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ra_pmdec_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.ra;pos.pm;pos.eq.dec",
+      "description": "Correlation between right ascension and proper motion in declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "dec_parallax_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.dec;pos.parallax",
+      "description": "Correlation between declination and parallax"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "dec_pmra_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.dec;pos.pm;pos.eq.ra",
+      "description": "Correlation between declination and proper motion in right ascension"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "dec_pmdec_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.eq.dec;pos.pm;pos.eq.dec",
+      "description": "Correlation between declination and proper motion in declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "parallax_pmra_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.parallax;pos.pm;pos.eq.ra",
+      "description": "Correlation between parallax and proper motion in right ascension"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "parallax_pmdec_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.parallax;pos.pm;pos.eq.dec",
+      "description": "Correlation between parallax and proper motion in declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "pmra_pmdec_corr",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.correlation;pos.pm;pos.eq.ra;pos.pm;pos.eq.dec",
+      "description": "Correlation between proper motion in right ascension and proper motion in declination"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_n_obs_al",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Total number of observations AL"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_n_obs_ac",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Total number of observations AC"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_n_good_obs_al",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of good observations AL"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_n_bad_obs_al",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of bad observations AL"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_gof_al",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.fit.goodness",
+      "description": "Goodness of fit statistic of model wrt along-scan observations"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_chi2_al",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "stat.fit.chi2",
+      "description": "AL chi-square value"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_excess_noise",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "stat.value",
+      "description": "Excess noise of the source"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_excess_noise_sig",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "stat.value",
+      "description": "Significance of excess noise"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_params_solved",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Which parameters have been solved for?"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_primary_flag",
+      "datatype": "boolean",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "Primary or seconday"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_weight_al",
+      "datatype": "float",
+      "unit": "Angle[mas^-2]",
+      "ucd": "stat.weight;stat.mean",
+      "description": "Mean astrometric weight of the source"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_pseudo_colour",
+      "datatype": "double",
+      "unit": "Misc[um^-1]",
+      "ucd": "em.wavenumber",
+      "description": "Astrometrically determined pseudocolour of the source"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_pseudo_colour_error",
+      "datatype": "double",
+      "unit": "Misc[um^-1]",
+      "ucd": "em.wavenumber;stat.error",
+      "description": "Standard error of the pseudocolour of the source"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "mean_varpi_factor_al",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "arith.factor;pos.parallax",
+      "description": "Mean Parallax factor AL"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_matched_observations",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Matched FOV transits used in the AGIS solution"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "visibility_periods_used",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of visibility periods used in Astrometric solution"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "astrometric_sigma5d_max",
+      "datatype": "float",
+      "unit": "Angle[mas]",
+      "ucd": "pos.errorEllipse;stat.max",
+      "description": "The longest semi-major axis of the 5-d error ellipsoid"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "frame_rotator_object_type",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "The type of the source mainly used for frame rotation"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "matched_observations",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Amount of observations matched to this source"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "duplicated_source",
+      "datatype": "boolean",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Source with duplicate sources"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_g_n_obs",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of observations contributing to G photometry"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_g_mean_flux",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "phot.flux;stat.mean;em.opt",
+      "description": "G-band mean flux"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_g_mean_flux_error",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "stat.error;phot.flux;stat.mean;em.opt",
+      "description": "Error on G-band mean flux"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_g_mean_flux_over_error",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "G-band mean flux divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_g_mean_mag",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;stat.mean;em.opt",
+      "description": "G-band mean magnitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_bp_n_obs",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of observations contributing to BP photometry"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_bp_mean_flux",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "phot.flux;stat.mean",
+      "description": "Integrated BP mean flux"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_bp_mean_flux_error",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "stat.error;phot.flux;stat.mean",
+      "description": "Error on the integrated BP mean flux"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_bp_mean_flux_over_error",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "Integrated BP mean flux divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_bp_mean_mag",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;stat.mean",
+      "description": "Integrated BP mean magnitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_rp_n_obs",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of observations contributing to RP photometry"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_rp_mean_flux",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "phot.flux;stat.mean",
+      "description": "Integrated RP mean flux"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_rp_mean_flux_error",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "stat.error;phot.flux",
+      "description": "Error on the integrated RP mean flux"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_rp_mean_flux_over_error",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "Integrated RP mean flux divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_rp_mean_mag",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;stat.mean",
+      "description": "Integrated RP mean magnitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_bp_rp_excess_factor",
+      "datatype": "float",
+      "unit": "",
+      "ucd": "",
+      "description": "BP/RP excess factor"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_proc_mode",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": "Photometry processing mode"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "bp_rp",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.color",
+      "description": "BP - RP colour"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "bp_g",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.color",
+      "description": "BP - G colour"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "g_rp",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.color",
+      "description": "G - RP colour"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "radial_velocity",
+      "datatype": "double",
+      "unit": "Velocity[km/s]",
+      "ucd": "spect.dopplerVeloc.opt",
+      "description": "Radial velocity"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "radial_velocity_error",
+      "datatype": "double",
+      "unit": "Velocity[km/s]",
+      "ucd": "stat.error;spect.dopplerVeloc.opt",
+      "description": "Radial velocity error"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "rv_nb_transits",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of transits used to compute radial velocity"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "rv_template_teff",
+      "datatype": "float",
+      "unit": "Temperature[K]",
+      "ucd": "stat.fit.param",
+      "description": "Teff of the template used to compute radial velocity"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "rv_template_logg",
+      "datatype": "float",
+      "unit": "GravitySurface[log cgs]",
+      "ucd": "stat.fit.param",
+      "description": "logg of the template used to compute radial velocity"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "rv_template_fe_h",
+      "datatype": "float",
+      "unit": "Abundances[dex]",
+      "ucd": "stat.fit.param",
+      "description": "Fe/H of the template used to compute radial velocity"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "phot_variable_flag",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code;src.var",
+      "description": "Photometric variability flag"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "l",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.galactic.lon",
+      "description": "Galactic longitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "b",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.galactic.lat",
+      "description": "Galactic latitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ecl_lon",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.ecliptic.lon",
+      "description": "Ecliptic longitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "ecl_lat",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.ecliptic.lat",
+      "description": "Ecliptic latitude"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "priam_flags",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "flags for the Apsis-Priam results"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "teff_val",
+      "datatype": "float",
+      "unit": "Temperature[K]",
+      "ucd": "phys.temperature.effective",
+      "description": "stellar effective temperature"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "teff_percentile_lower",
+      "datatype": "float",
+      "unit": "Temperature[K]",
+      "ucd": "phys.temperature.effective;stat.min",
+      "description": "teffVal lower uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "teff_percentile_upper",
+      "datatype": "float",
+      "unit": "Temperature[K]",
+      "ucd": "phys.temperature.effective;stat.max",
+      "description": "teffVal upper uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "a_g_val",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phys.absorption.gal",
+      "description": "line-of-sight extinction in the G band, A_G)"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "a_g_percentile_lower",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phys.absorption.gal;stat.min",
+      "description": "aGVal lower uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "a_g_percentile_upper",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "phys.absorption.gal;stat.max",
+      "description": "aGVal upper uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "e_bp_min_rp_val",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "",
+      "description": "line-of-sight reddening E(BP-RP)"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "e_bp_min_rp_percentile_lower",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "",
+      "description": "eBPminRPVal lower uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "e_bp_min_rp_percentile_upper",
+      "datatype": "float",
+      "unit": "Magnitude[mag]",
+      "ucd": "",
+      "description": "eBPminRPVal upper uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "flame_flags",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "Flags for the Apsis-FLAME results"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "radius_val",
+      "datatype": "float",
+      "unit": "Length & Distance[Solar Radius]",
+      "ucd": "phys.size.radius",
+      "description": "stellar radius"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "radius_percentile_lower",
+      "datatype": "float",
+      "unit": "Length & Distance[Solar Radius]",
+      "ucd": "phys.size.radius;stat.error",
+      "description": "radiusVal lower uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "radius_percentile_upper",
+      "datatype": "float",
+      "unit": "Length & Distance[Solar Radius]",
+      "ucd": "phys.size.radius;stat.error",
+      "description": "radiusVal upper uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "lum_val",
+      "datatype": "float",
+      "unit": "Luminosity[Solar Luminosity]",
+      "ucd": "phys.luminosity",
+      "description": "stellar luminosity"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "lum_percentile_lower",
+      "datatype": "float",
+      "unit": "Luminosity[Solar Luminosity]",
+      "ucd": "phys.luminosity;stat.error",
+      "description": "lumVal lower uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "lum_percentile_upper",
+      "datatype": "float",
+      "unit": "Luminosity[Solar Luminosity]",
+      "ucd": "phys.luminosity;stat.error",
+      "description": "lumVal upper uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.gaia_source",
+      "column_name": "pos",
+      "datatype": "char",
+      "unit": "Angle[rad], Angle[rad]",
+      "ucd": "pos.eq.ra, pos.eq.dec",
+      "description": "The point position of a source (ra, dec) in radian."
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Source identifier"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "observation_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id",
+      "description": "Observation Identifier"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "number_mp",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "minor planet number attributed by MPC"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "epoch",
+      "datatype": "double",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "time.epoch",
+      "description": "Gaia-centric epoch TCB(Gaia)"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "epoch_err",
+      "datatype": "double",
+      "unit": "Time[day]",
+      "ucd": "stat.error;time.epoch",
+      "description": "Error in Gaiacentric epoch"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "epoch_utc",
+      "datatype": "double",
+      "unit": "Time[Julian Date (day)]",
+      "ucd": "time.epoch",
+      "description": "Gaiacentric epoch UTC"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "ra",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.eq.ra",
+      "description": "Right ascension of the source"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "dec",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.eq.dec",
+      "description": "Declination of the source"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "ra_error_systematic",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "pos.eq.ra;stat.error",
+      "description": "Standard error of right ascension - systematic"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "dec_error_systematic",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "pos.eq.dec;stat.error",
+      "description": "Standard error of declination - systematic"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "ra_dec_correlation_systematic",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "pos.eq;stat.correlation",
+      "description": "Correlation of ra and dec errors - systematic"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "ra_error_random",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "pos.eq.ra;stat.error",
+      "description": "Standard error of right ascension - random"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "dec_error_random",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "pos.eq.dec;stat.error",
+      "description": "Standard error of declination - random"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "ra_dec_correlation_random",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "pos.eq;stat.correlation",
+      "description": "Correlation of ra and dec errors - random"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "g_mag",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag",
+      "description": "Calibrated G mag"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "g_flux",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt;phot.flux;stat.mean",
+      "description": "Average calibrated G flux for the transit"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "g_flux_error",
+      "datatype": "double",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt;phot.flux;stat.error",
+      "description": "Error on the G flux"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "x_gaia",
+      "datatype": "double",
+      "unit": "Length & Distance[AU]",
+      "ucd": "pos.barycenter;pos.cartesian.x",
+      "description": "Barycentric x position of Gaia"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "y_gaia",
+      "datatype": "double",
+      "unit": "Length & Distance[AU]",
+      "ucd": "pos.barycenter;pos.cartesian.y",
+      "description": "Barycentric y position of Gaia"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "z_gaia",
+      "datatype": "double",
+      "unit": "Length & Distance[AU]",
+      "ucd": "pos.barycenter;pos.cartesian.z",
+      "description": "Barycentric z position of Gaia"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "vx_gaia",
+      "datatype": "double",
+      "unit": "Velocity[au/d]",
+      "ucd": "phys.veloc;pos.barycenter;pos.cartesian.x",
+      "description": "Barycentric x velocity of Gaia"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "vy_gaia",
+      "datatype": "double",
+      "unit": "Velocity[au/d]",
+      "ucd": "phys.veloc;pos.barycenter;pos.cartesian.y",
+      "description": "Barycentric y velocity of Gaia"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "vz_gaia",
+      "datatype": "double",
+      "unit": "Velocity[au/d]",
+      "ucd": "phys.veloc;pos.barycenter;pos.cartesian.z",
+      "description": "Barycentric z velocity of Gaia"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "position_angle_scan",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "pos.posAng",
+      "description": "Position angle of the scanning direction"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "level_of_confidence",
+      "datatype": "short",
+      "unit": "Dimensionless[percentage/100]",
+      "ucd": "meta.id.cross;stat.likelihood",
+      "description": "Level of confidence of the identification"
+    },
+    {
+      "table_name": "gaiadr2.sso_observation",
+      "column_name": "pos",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sso_source",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.sso_source",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Source identifier"
+    },
+    {
+      "table_name": "gaiadr2.sso_source",
+      "column_name": "num_of_obs",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "number of observations"
+    },
+    {
+      "table_name": "gaiadr2.sso_source",
+      "column_name": "number_mp",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "Minor Planet number"
+    },
+    {
+      "table_name": "gaiadr2.sso_source",
+      "column_name": "denomination",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "standard MPC denomination of the asteroid"
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "type_best_classification",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.class;src.class",
+      "description": "Best type classification estimate out of: {\"DCEP\", \"T2CEP\", \"ACEP\"}"
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "type2_best_sub_classification",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.class;src.class",
+      "description": "Best subclassification estimate for typeBestClassification=\"T2CEP\" out of: {\"BL_HER\", \"W_VIR\",\"RV_TAU\"}"
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "mode_best_classification",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.class;src.class",
+      "description": "Best mode classification estimate  out of: { \"FUNDAMENTAL\", \"FIRST_OVERTONE\",\"SECOND_OVERTONE\",\"MULTI\",\"UNDEFINED\",\"NOT_APPLICABLE\"}"
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "multi_mode_best_classification",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.class;src.class",
+      "description": "Best multi mode DCEP classification out of: { \"F/1O\", \"F/2O\",\"1O/2O\",\"1O/3O\",\"2O/3O\",\"F/1O/2O\",\"1O/2O/3O\"}"
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "pf",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "pf_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "p1_o",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "p1_o_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "p2_o",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "p2_o_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "p3_o",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "p3_o_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "epoch_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "epoch_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "epoch_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "epoch_bp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "epoch_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "epoch_rp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "int_average_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "int_average_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "int_average_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "int_average_bp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "int_average_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "int_average_rp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "peak_to_peak_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "peak_to_peak_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "peak_to_peak_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "peak_to_peak_bp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "peak_to_peak_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "peak_to_peak_rp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "metallicity",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "metallicity_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "r21_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "r21_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "r31_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "r31_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "phi21_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "phi21_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "phi31_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "phi31_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "num_clean_epochs_g",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "num_clean_epochs_bp",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "num_clean_epochs_rp",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "g_absorption",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_cepheid",
+      "column_name": "g_absorption_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_class_definition",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_class_definition",
+      "column_name": "classifier_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.software",
+      "description": "Name of the classifier that is detailed in this entry"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_class_definition",
+      "column_name": "class_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.title",
+      "description": "Name of the published class from this classifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_class_definition",
+      "column_name": "class_description",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.note",
+      "description": "Description of the published class from this classifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_definition",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_definition",
+      "column_name": "classifier_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.software",
+      "description": "Name of the classifier that is detailed in this entry"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_definition",
+      "column_name": "classifier_description",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.software",
+      "description": "Description of this classifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_result",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_result",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique source identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_result",
+      "column_name": "classifier_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.software",
+      "description": "Classifier name used to produce this result, use for lookup in VariClassifierDefinition table"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_result",
+      "column_name": "best_class_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.title",
+      "description": "Name of best class, see table VariClassifierDefinition for details of the class"
+    },
+    {
+      "table_name": "gaiadr2.vari_classifier_result",
+      "column_name": "best_class_score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "meta.code.qual",
+      "description": "Score of the best class"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique source identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "abs_mag_bol",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag.bol",
+      "description": "Absolute bolometric magnitude of the star"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "abs_mag_bol_error",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag.bol;stat.error",
+      "description": "Error of absolute bolometric magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "rsg_flag",
+      "datatype": "boolean",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Red supergiant flag"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "bolometric_corr",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag.bc",
+      "description": "Bolometric correction for LPVs"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "bolometric_corr_error",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag.bc;stat.error",
+      "description": "Error of the bolometric correction"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "frequency",
+      "datatype": "double",
+      "unit": "Frequency[day^-1]",
+      "ucd": "",
+      "description": "Frequency of the LPV"
+    },
+    {
+      "table_name": "gaiadr2.vari_long_period_variable",
+      "column_name": "frequency_error",
+      "datatype": "double",
+      "unit": "Frequency[day^-1]",
+      "ucd": "",
+      "description": "Error on the frequency"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_rotation_period",
+      "datatype": "char",
+      "unit": "Time[day]",
+      "ucd": "phys.veloc.rotat;time.period",
+      "description": "Rotation period in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_rotation_period_error",
+      "datatype": "char",
+      "unit": "Time[day]",
+      "ucd": "phys.veloc.rotat;time.period;stat.error",
+      "description": "Rotation period uncertainty in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_rotation_period_fap",
+      "datatype": "char",
+      "unit": "Dimensionless[percentage/100]",
+      "ucd": "stat.probability",
+      "description": "FAP on rotation period in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_cos_term",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "stat.fit.param",
+      "description": "Coefficient of cosine term of linear fit in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_cos_term_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "stat.error;stat.fit.param",
+      "description": "Errors on cosin terms"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_sin_term",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "stat.fit.param",
+      "description": "Coefficient of sin term of linear fit in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_sin_term_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "stat.error;stat.fit.param",
+      "description": "Errors on sine terms"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_a0_term",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "stat.fit.param",
+      "description": "Constant term (A0) of linear fit in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_a0_term_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "stat.error;stat.fit.param",
+      "description": "Errors on constant terms"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "best_rotation_period",
+      "datatype": "double",
+      "unit": "Time[day]",
+      "ucd": "phys.veloc.rotat;time.period",
+      "description": "Best rotation period"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "best_rotation_period_error",
+      "datatype": "double",
+      "unit": "Time[day]",
+      "ucd": "phys.veloc.rotat;time.period;stat.error",
+      "description": "Error on best rotation period"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_activity_index",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;src.var.amplitude",
+      "description": "Activity Index in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_activity_index_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;src.var.amplitude;stat.error",
+      "description": "error on Activity index in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "max_activity_index",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;src.var.amplitude;stat.max",
+      "description": "The maximum Activity Index"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "max_activity_index_error",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;src.var.amplitude;stat.max;stat.error",
+      "description": "Error on maximum activity index"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_g_unspotted",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.min",
+      "description": "The unspotted G mags in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_g_unspotted_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.error;stat.min",
+      "description": "The unspotted G mag uncertainties in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_bp_unspotted",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.min",
+      "description": "The unspotted BP mag in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_bp_unspotted_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.min;stat.error",
+      "description": "The unspotted BP mag uncertainties in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_rp_unspotted",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.min",
+      "description": "The unspotted RP mag in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_rp_unspotted_error",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.min;stat.error",
+      "description": "The unspotted RP mag uncertainties in segment"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "g_unspotted",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.min",
+      "description": "Unspotted G mag"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "g_unspotted_error",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.min;stat.error",
+      "description": "Unspotted G mag uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "bp_unspotted",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.min",
+      "description": "Unspotted BP mag"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "bp_unspotted_error",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.min;stat.error",
+      "description": "Unspotted BP mag uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "rp_unspotted",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.min",
+      "description": "Unspotted RP mag"
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "rp_unspotted_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "num_segments",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_start_time",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_end_time",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_colour_mag_intercept",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_colour_mag_intercept_error",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_colour_mag_slope",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_colour_mag_slope_error",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_correlation_coefficient",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "segments_correlation_significance",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "num_outliers",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rotation_modulation",
+      "column_name": "outliers_time",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "best_classification",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.class;src.class",
+      "description": "Best RR Lyrae classification estimate out of: {\"RRC\", \"RRAB\", \"RRD\"}"
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "pf",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "pf_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "p1_o",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "p1_o_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "p2_o",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "p2_o_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "p3_o",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "p3_o_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "epoch_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "epoch_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "epoch_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "epoch_bp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "epoch_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "epoch_rp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "int_average_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "int_average_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "int_average_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "int_average_bp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "int_average_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "int_average_rp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "peak_to_peak_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "peak_to_peak_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "peak_to_peak_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "peak_to_peak_bp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "peak_to_peak_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "peak_to_peak_rp_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "metallicity",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "metallicity_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "r21_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "r21_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "r31_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "r31_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "phi21_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "phi21_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "phi31_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "phi31_g_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "num_clean_epochs_g",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "num_clean_epochs_bp",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "num_clean_epochs_rp",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "g_absorption",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_rrlyrae",
+      "column_name": "g_absorption_error",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique source identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "amplitude_estimate",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "src.var.amplitude;phot.mag;em.opt",
+      "description": "Amplitude estimate of all per CCD G-band photometry (quantile(95%)-quantile(5%))"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "number_of_fov_transits",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of FoV transits with more than 7 CCD measurements after time series cleaning"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "mean_of_fov_abbe_values",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "stat.value",
+      "description": "Mean of per-FOV Abbe values derived from CCD G-band photometry"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "variogram_num_points",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of points in the variogram"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "variogram_char_timescales",
+      "datatype": "char",
+      "unit": "Time[day]",
+      "ucd": "time",
+      "description": "Characteristic time scales of variability"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "variogram_values",
+      "datatype": "char",
+      "unit": "Misc[mag**2]",
+      "ucd": "stat.value",
+      "description": "Variogram values associated with the variogramCharTimescales"
+    },
+    {
+      "table_name": "gaiadr2.vari_short_timescale",
+      "column_name": "frequency",
+      "datatype": "double",
+      "unit": "Frequency[day^-1]",
+      "ucd": "src.var;time.period",
+      "description": "Frequency search result for either G CCD, G FoV, BP or RP photometry (Null if no periodicity detected)"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique source identifier"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "num_selected_g_fov",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Total number of G FOV transits selected for variability analysis"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mean_obs_time_g_fov",
+      "datatype": "double",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "stat.mean;time",
+      "description": "Mean observation time for G FoV transits"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "time_duration_g_fov",
+      "datatype": "double",
+      "unit": "Time[day]",
+      "ucd": "time.duration",
+      "description": "Time duration of the time series for G FoV transits"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "min_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.min",
+      "description": "Minimum G FoV magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "max_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.max",
+      "description": "Maximum G FoV magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mean_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.mean",
+      "description": "Mean G FoV magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "median_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.median",
+      "description": "Median G FoV magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "range_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;arith.diff",
+      "description": "Difference between the highest and lowest G FoV magnitudes"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "std_dev_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.stdev",
+      "description": "Square root of the unweighted G FoV magnitude variance"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "skewness_mag_g_fov",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt;phot.mag;stat.value",
+      "description": "Standardized unweighted G FoV magnitude skewness"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "kurtosis_mag_g_fov",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt;phot.mag;stat.value",
+      "description": "Standardized unweighted G FoV magnitude kurtosis"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mad_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.value",
+      "description": "Median Absolute Deviation (MAD) for G FoV transits"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "abbe_mag_g_fov",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt;phot.mag;stat.value",
+      "description": "Abbe value for G FoV transits"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "iqr_mag_g_fov",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt;phot.mag;stat.value",
+      "description": "Interquartile range for G FoV transits"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "num_selected_bp",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Total number of BP observations selected for variability analysis"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mean_obs_time_bp",
+      "datatype": "double",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "stat.mean;time",
+      "description": "Mean observation time for BP observations"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "time_duration_bp",
+      "datatype": "double",
+      "unit": "Time[day]",
+      "ucd": "time.duration",
+      "description": "Time duration of the BP time series"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "min_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.min",
+      "description": "Minimum BP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "max_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.max",
+      "description": "Maximum BP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mean_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.mean",
+      "description": "Mean BP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "median_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.median",
+      "description": "Median BP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "range_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;arith.diff",
+      "description": "Difference between the highest and lowest BP magnitudes"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "std_dev_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.stdev",
+      "description": "Square root of the unweighted BP magnitude variance"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "skewness_mag_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt.B;phot.mag;stat.value",
+      "description": "Standardized unweighted BP magnitude skewness"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "kurtosis_mag_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt.B;phot.mag;stat.value",
+      "description": "Standardized unweighted BP magnitude kurtosis"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mad_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.value",
+      "description": "Median Absolute Deviation (MAD) for BP observations"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "abbe_mag_bp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt.B;phot.mag;stat.value",
+      "description": "Abbe value for BP observations"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "iqr_mag_bp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag;stat.value",
+      "description": "Interquartile BP magnitude range"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "num_selected_rp",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Total number of RP observations selected for variability analysis"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mean_obs_time_rp",
+      "datatype": "double",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "stat.mean;time",
+      "description": "Mean observation time for RP observations"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "time_duration_rp",
+      "datatype": "double",
+      "unit": "Time[day]",
+      "ucd": "time.duration",
+      "description": "Time duration of the RP time series"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "min_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.min",
+      "description": "Minimum RP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "max_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.max",
+      "description": "Maximum RP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mean_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.mean",
+      "description": "Mean RP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "median_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.median",
+      "description": "Median RP magnitude"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "range_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;arith.diff",
+      "description": "Difference between the highest and lowest RP magnitudes"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "std_dev_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.stdev",
+      "description": "Square root of the unweighted RP magnitude variance"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "skewness_mag_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt.R;phot.mag;stat.value",
+      "description": "Standardized unweighted RP magnitude skewness"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "kurtosis_mag_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt.R;phot.mag;stat.value",
+      "description": "Standardized unweighted RP magnitude kurtosis"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "mad_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.value",
+      "description": "Median Absolute Deviation (MAD) for RP observations"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "abbe_mag_rp",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "em.opt.R;phot.mag;stat.value",
+      "description": "Abbe value for RP observations"
+    },
+    {
+      "table_name": "gaiadr2.vari_time_series_statistics",
+      "column_name": "iqr_mag_rp",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.R;phot.mag;stat.value",
+      "description": "Interquartile RP magnitude range"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Source Identifier"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "n_transits",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of Gaia transits"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "transit_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.id",
+      "description": "Transit Identifier"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "g_transit_time",
+      "datatype": "char",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "time.epoch",
+      "description": "transit averaged G band observation time"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "g_transit_flux",
+      "datatype": "char",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt;phot.flux;stat.mean",
+      "description": "transit averaged G band flux"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "g_transit_flux_error",
+      "datatype": "char",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt;phot.flux;stat.error",
+      "description": "Error on the transit averaged G band flux"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "g_transit_flux_over_error",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "transit averaged G band flux divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "g_transit_mag",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;em.opt",
+      "description": "transit averaged G band magnitude (converted from transit averaged G band flux)"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "bp_obs_time",
+      "datatype": "char",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "time.epoch",
+      "description": "BP CCD transit observation time"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "bp_flux",
+      "datatype": "char",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt.B;phot.flux;stat.mean",
+      "description": "BP band flux"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "bp_flux_error",
+      "datatype": "char",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt.B;phot.flux;stat.error",
+      "description": "Error on the BP band flux"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "bp_flux_over_error",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "BP band flux divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "bp_mag",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "em.opt.B;phot.mag",
+      "description": "BP band magnitude (converted from BP band flux)"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "rp_obs_time",
+      "datatype": "char",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "time.epoch",
+      "description": "RP CCD transit observation time"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "rp_flux",
+      "datatype": "char",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt.R;phot.flux;stat.mean",
+      "description": "RP band flux"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "rp_flux_error",
+      "datatype": "char",
+      "unit": "Flux[e-/s]",
+      "ucd": "em.opt.R;phot.flux;stat.error",
+      "description": "Error on the RP band flux"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "rp_flux_over_error",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "arith.ratio",
+      "description": "RP band flux divided by its error"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "rp_mag",
+      "datatype": "char",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag;em.opt.R",
+      "description": "RP band magnitude (converted from RP band flux)"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_noisy_data",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "G band flux scatter larger than expected by photometry processing (all CCDs considered)"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_sm_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "SM transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af1_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF1 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af2_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF2 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af3_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF3 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af4_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF4 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af5_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF5 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af6_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF6 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af7_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF7 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af8_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF8 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af9_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF9 transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_bp_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "BP transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_rp_unavailable",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "RP transit unavailable by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_sm_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "SM transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af1_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF1 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af2_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF2 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af3_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF3 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af4_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF4 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af5_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF5 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af6_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF6 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af7_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF7 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af8_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF8 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_af9_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "AF9 transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_bp_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "BP transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "photometry_flag_rp_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "RP transit rejected by photometry processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "variability_flag_g_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Average G transit photometry rejected by variability processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "variability_flag_bp_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "BP transit photometry rejected by variability processing"
+    },
+    {
+      "table_name": "gaiadr2.epoch_photometry",
+      "column_name": "variability_flag_rp_reject",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "RP transit photometry rejected by variability processing"
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "allwise_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "column_name": "allwise_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.allwise_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "apassdr9_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "column_name": "apassdr9_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.apassdr9_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "gsc23_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "column_name": "gsc23_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.gsc23_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique Gaia source identifier"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "Original External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "Angle[arcsec]",
+      "ucd": "pos.angDistance",
+      "description": "Angular Distance between the two sources"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Number of Gaia astrometric params used"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "Original External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "Angle[arcsec]",
+      "ucd": "pos.angDistance",
+      "description": "Angular Distance between the two sources"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "Score of neighbours"
+    },
+    {
+      "table_name": "gaiadr2.hipparcos2_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Number of Gaia astrometric params used"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique Gaia source identifier"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "Original External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "Angle[arcsec]",
+      "ucd": "pos.angDistance",
+      "description": "Angular Distance between the two sources"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Number of Gaia astrometric params used"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Unique Gaia source identifier"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "Original External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "Angle[arcsec]",
+      "ucd": "pos.angDistance",
+      "description": "Angular Distance between the two sources"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "meta.code",
+      "description": "Score of neighbours"
+    },
+    {
+      "table_name": "gaiadr2.panstarrs1_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "Number of Gaia astrometric params used"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "ppmxl_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "column_name": "ppmxl_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ppmxl_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "column_name": "ravedr5_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "column_name": "ravedr5_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.ravedr5_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "sdssdr9_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "column_name": "sdssdr9_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.sdssdr9_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "tmass_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "column_name": "tmass_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tmass_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "column_name": "tycho2_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "column_name": "tycho2_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.tycho2_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "urat1_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "number_of_neighbours",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours in External Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "number_of_mates",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of mates in Gaia Catalogue"
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "best_neighbour_multiplicity",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "Number of neighbours with same probability as best neighbour"
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_best_neighbour",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "column_name": "urat1_oid",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "External Catalogue source identifier"
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "column_name": "original_ext_source_id",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "column_name": "angular_distance",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "column_name": "score",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.urat1_neighbourhood",
+      "column_name": "gaia_astrometric_params",
+      "datatype": "short",
+      "unit": "",
+      "ucd": "",
+      "description": ""
+    },
+    {
+      "table_name": "gaiadr2.aux_allwise_agn_gdr2_cross_id",
+      "column_name": "allwise_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.id.cross;meta.main",
+      "description": "Identifier in the ALLWISE AGN catalogue"
+    },
+    {
+      "table_name": "gaiadr2.aux_allwise_agn_gdr2_cross_id",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Gaia source identifier"
+    },
+    {
+      "table_name": "gaiadr2.aux_iers_gdr2_cross_id",
+      "column_name": "iers_name",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.id.cross;meta.main",
+      "description": "IERS name"
+    },
+    {
+      "table_name": "gaiadr2.aux_iers_gdr2_cross_id",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Gaia source identifier"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "source_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id;meta.main;meta.ref",
+      "description": "Source identifier"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "transit_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id",
+      "description": "Transit Identifier"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "observation_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "Observation Identifier"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "number_mp",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id.cross",
+      "description": "minor planet number attributed by MPC"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "epoch",
+      "datatype": "double",
+      "unit": "Time[Barycentric JD in TCB - 2455197.5 (day)]",
+      "ucd": "time.epoch",
+      "description": "Gaiacentric epoch TCB(Gaia)"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "residual_ra",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "arith.diff;pos.angDistance",
+      "description": "post-orbital fit residual in RA*cos(Dec)"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "residual_dec",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "arith.diff;pos.angDistance",
+      "description": "post-orbital fit residual in Dec"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "residual_al",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "arith.diff;pos.angDistance",
+      "description": "post-orbital fit residual AL"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "residual_ac",
+      "datatype": "double",
+      "unit": "Angle[mas]",
+      "ucd": "arith.diff;pos.angDistance",
+      "description": "post-orbital fit residual AC"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbit_residuals",
+      "column_name": "selected",
+      "datatype": "boolean",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "observation not rejected by orbital fit"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "solution_id",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.version",
+      "description": "Solution Identifier"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "number_mp",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.id",
+      "description": "Asteroid MPC number"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "designation",
+      "datatype": "char",
+      "unit": "",
+      "ucd": "meta.id;meta.main",
+      "description": "MPC name"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "mag_h",
+      "datatype": "double",
+      "unit": "Magnitude[mag]",
+      "ucd": "phot.mag",
+      "description": "absolute magnitude"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "slope_g",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "stat.fit.param",
+      "description": "slope parameter"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "code",
+      "datatype": "int",
+      "unit": "",
+      "ucd": "meta.code.status",
+      "description": "object specific flags"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "obs_arc",
+      "datatype": "long",
+      "unit": "Time[day]",
+      "ucd": "time.interval",
+      "description": "arc spanned by the observations"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "obs_num",
+      "datatype": "long",
+      "unit": "",
+      "ucd": "meta.number",
+      "description": "number of observations used"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "osc_epoch",
+      "datatype": "char",
+      "unit": "Time[yyyymmdd]",
+      "ucd": "time.epoch",
+      "description": "epoch of osculation"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "orb_m",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "src.orbital.meanAnomaly",
+      "description": "mean anomaly"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "omega",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "src.orbital.periastron",
+      "description": "argument of perihelion"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "node_omega",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "src.orbital.node",
+      "description": "longitude of ascending node"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "inclination",
+      "datatype": "double",
+      "unit": "Angle[deg]",
+      "ucd": "src.orbital.inclination",
+      "description": "orbit inclination"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "eccentricity",
+      "datatype": "double",
+      "unit": "",
+      "ucd": "src.orbital.eccentricity",
+      "description": "orbit eccentricity"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "a",
+      "datatype": "double",
+      "unit": "Length & Distance[AU]",
+      "ucd": "src.orbital;phys.size.smajAxis",
+      "description": "semimajor axis"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "orb_date",
+      "datatype": "char",
+      "unit": "Time[yyyymmdd]",
+      "ucd": "time.processing",
+      "description": "date of orbit computation"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "ceu",
+      "datatype": "double",
+      "unit": "Angle[arcsec]",
+      "ucd": "src.orbital;stat.error",
+      "description": "current orbit uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "ceu_rate",
+      "datatype": "double",
+      "unit": "Angular Velocity[mas/s]",
+      "ucd": "arith.rate;src.orbital;stat.error",
+      "description": "rate of change of the orbit uncertainty"
+    },
+    {
+      "table_name": "gaiadr2.aux_sso_orbits",
+      "column_name": "ceu_epoch",
+      "datatype": "char",
+      "unit": "Time[yyyymmdd]",
+      "ucd": "time",
+      "description": "date of the CEU"
+    }
+  ],
+  "queries": [
+    {
+      "adql": "SELECT table_name, description FROM TAP_SCHEMA.tables WHERE schema_name = 'gaiadr2'",
+      "endpoint": "https://gaia.aip.de/tap",
+      "utc": "2026-12-02T07:23:08+00:00",
+      "rows": 39,
+      "purpose": "gaiadr2 tables"
+    },
+    {
+      "adql": "SELECT table_name, column_name, datatype, unit, ucd, description FROM TAP_SCHEMA.columns WHERE table_name LIKE 'gaiadr2.%'",
+      "endpoint": "https://gaia.aip.de/tap",
+      "utc": "2026-12-02T07:23:11+00:00",
+      "rows": 556,
+      "purpose": "gaiadr2 columns"
+    }
+  ]
+}

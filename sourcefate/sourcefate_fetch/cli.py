@@ -3,6 +3,8 @@
 import argparse
 import csv
 import hashlib
+from importlib.metadata import PackageNotFoundError, distribution
+import json
 import math
 from pathlib import Path
 import re
@@ -85,8 +87,19 @@ def checksum(path):
 
 
 def version():
-    result = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
-    return result.stdout.strip() or "sourcefate-fetch-0.1.0"
+    try:
+        package = distribution("sourcefate-fetch")
+        installed = json.loads(package.read_text("direct_url.json") or "{}")
+        if commit := installed.get("vcs_info", {}).get("commit_id"):
+            return commit
+    except PackageNotFoundError:
+        pass
+    checkout = Path(__file__).resolve().parent.parent
+    if (checkout / "pyproject.toml").is_file() and shutil.which("git"):
+        result = subprocess.run(["git", "-C", str(checkout), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+        if result.returncode == 0:
+            return result.stdout.strip()
+    return "sourcefate-fetch-0.1.0 (package without VCS metadata)"
 
 
 def uid_row(group, requested):
@@ -162,6 +175,7 @@ def run(args, pair, endpoint):
         return
     if args.mode == "field" and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,60}", args.id):
         raise ValueError("Use lowercase letters, digits and hyphens for the field ID.")
+    tool_commit = version()
     roles, columns = cat.validated_roles(pair, args.schema_dir, args.bindings)
     requested = None
     if args.mode == "field":
@@ -176,7 +190,7 @@ def run(args, pair, endpoint):
     data, same_ids = cat.extract(tap, roles, seed, sync=args.mode == "ids")
     parts = list(cat.classifications(data, cone, same_ids, pair["primary"]))
     meta = {"format": 1, "pair": pair["id"], "field": cone or {"id": "ids", "name": "ID lookup"},
-            "cone": cone, "padding_arcsec": 5, "endpoint": endpoint, "generated_at": cat.utc(), "tool_commit": version(),
+            "cone": cone, "padding_arcsec": 5, "endpoint": endpoint, "generated_at": cat.utc(), "tool_commit": tool_commit,
             "queries": tap.log, "columns": columns, "roles": roles, "sameIds": same_ids}
     if requested is not None:
         meta["requestedIds"] = sorted(map(str, requested))

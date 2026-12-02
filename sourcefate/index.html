@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trace Gaia source identities and compare measurements across catalog releases.">
+  <meta name="theme-color" content="#0e1218">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lcwxSQe/xNU71G/xL7V1k6ZHy1hRo/lUJdHNeiHLf7s=' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https://alasky.cds.unistra.fr https://alaskybis.cds.unistra.fr https://aladin.cds.unistra.fr; worker-src 'self' blob:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://alasky.cds.unistra.fr https://alaskybis.cds.unistra.fr https://aladin.cds.unistra.fr https://gea.esac.esa.int https://gaia.ari.uni-heidelberg.de https://gaia.aip.de http://127.0.0.1:21012; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Sourcefate — Gaia release comparison</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"duckdb":"https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm","vgplot":"https://cdn.jsdelivr.net/npm/@uwdata/vgplot@0.16.2/+esm","plot":"https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/+esm"}}
+  </script>
+  <script type="module" src="./src/ticker.js"></script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress"></span></div>
+  <a href="#main" class="skip">Skip to main content</a>
+  <header class="mast">
+    <a href="./" class="brand"><span aria-hidden="true">✦</span> Sourcefate</a>
+    <nav aria-label="Sections">
+      <a href="#checker">ID checker</a><a href="#methods">Methods</a>
+      <button id="theme" type="button" aria-label="Switch to light theme">☼</button>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="hero">
+      <p class="eyebrow"><span class="signal"></span> <span id="release-label">Gaia catalog comparison</span></p>
+      <h1>What changed<br>in the Gaia sky?</h1>
+      <p class="lede">Follow a source across releases. See which IDs survived, which records split or merged, and how the measurements shifted.</p>
+      <p id="release-status" class="status muted" role="status"></p>
+    </header>
+    <section aria-labelledby="field-heading" class="field-overview">
+      <div class="tabs" id="field-tabs" aria-label="Tour fields"></div>
+      <div class="field-heading-row">
+        <div><p class="eyebrow" id="field-target">GAIA FIELD ATLAS</p><h2 id="field-heading">Loading field…</h2></div>
+        <p class="field-coordinates mono" id="coordinates"></p>
+      </div>
+      <p id="ticker" class="ticker" aria-live="polite">Reading field summary…</p>
+      <div id="metrics" class="metrics" hidden></div>
+      <details class="adql"><summary>Show the ADQL</summary><pre data-queries="count"></pre></details>
+    </section>
+
+    <div id="load-status" class="status" role="status">Preparing the field explorer…</div>
+    <div id="explorer" hidden>
+      <section aria-labelledby="blink-heading" class="section" id="blink">
+        <div class="section-heading"><div><p class="eyebrow">Source positions</p><h2 id="blink-heading">Blink comparator</h2></div>
+          <div class="controls"><button id="flip" class="primary" type="button">Show newer release</button><button id="hold" type="button">Hold to compare</button><button id="imagery" type="button" aria-pressed="false">Survey imagery</button><button id="gpu" type="button" hidden>Use WebGPU</button></div>
+        </div>
+        <div id="sky" class="sky">
+          <div id="aladin" aria-hidden="true"></div>
+          <canvas id="stars" aria-label="Gaia source positions. Click a point to inspect it. Use the lineage controls for keyboard selection."></canvas>
+          <div class="reticle" aria-hidden="true"></div>
+          <div class="sky-stamp mono" id="sky-stamp"></div>
+          <div class="sky-scale mono" id="sky-scale"></div>
+        </div>
+        <div class="below-sky"><div id="sky-legend" class="legend"></div><div class="controls"><button id="png" type="button">PNG</button><button id="clip" type="button" hidden>Record blink</button></div></div>
+        <p id="sky-status" class="muted" aria-live="polite">Positions are shown at each release’s reference epoch. Separation can include real motion when coordinates were not propagated.</p>
+        <details class="adql"><summary>Show the ADQL</summary><pre data-queries="cone"></pre></details>
+      </section>
+
+      <section aria-labelledby="fate-heading" class="section">
+        <div class="section-heading"><div><p class="eyebrow">Catalog lineage</p><h2 id="fate-heading">Fate ribbon</h2></div><button id="clear" type="button" disabled>Clear selection</button></div>
+        <p class="muted">Each ribbon represents a connected group of published links. Select a class to highlight it in the sky and measurement views.</p>
+        <div class="plot-card" id="ribbon"></div>
+        <p class="caveat" id="selection-summary" aria-live="polite"></p>
+        <details class="adql"><summary>Show the ADQL</summary><pre data-queries="link closure"></pre></details>
+      </section>
+
+      <section aria-labelledby="pull-heading" class="section">
+        <p class="eyebrow">Astrometry</p><h2 id="pull-heading">How far did the values move?</h2>
+        <p class="muted">One-to-one links only. Drag across a histogram to select a range of standardized changes. The dashed curve is a unit normal scaled to the sample size.</p>
+        <div id="pulls" class="pulls"></div>
+        <p class="caveat">The releases share observations. Treating their errors as independent gives a conservative comparison when the errors are positively correlated. Release-specific parallax zero points can shift the distribution. A proper-motion shift can be consistent with orbital motion averaged over a longer baseline.</p>
+        <details class="adql"><summary>Show the ADQL</summary><pre data-queries="measurements"></pre></details>
+      </section>
+
+      <section aria-labelledby="cmd-heading" class="section">
+        <div class="section-heading"><div><p class="eyebrow">Photometry</p><h2 id="cmd-heading">Colour–magnitude diagram</h2></div>
+          <label class="morph">Release <input id="morph" type="range" min="0" max="100" value="100"><output id="morph-label"></output></label>
+        </div>
+        <div class="plot-card"><canvas id="cmd" aria-label="Paired BP minus RP colour and apparent G magnitude measurements."></canvas></div>
+        <p class="caveat">The passbands differ by release. The segments show release-to-release photometry. Apparent G magnitude is plotted with brighter sources toward the top.</p>
+        <details class="adql"><summary>Show the ADQL</summary><pre data-queries="measurements"></pre></details>
+      </section>
+
+      <section aria-labelledby="lineage-heading" class="section" id="lineage">
+        <div class="section-heading"><div><p class="eyebrow">Source inspection</p><h2 id="lineage-heading">Lineage card</h2></div><div class="controls"><button id="changed" type="button">Most changed</button><button id="previous" type="button" aria-label="Previous source">←</button><button id="next" type="button" aria-label="Next source">→</button></div></div>
+        <div id="lineage-card" class="lineage"></div>
+        <p class="caveat">Changes describe the published catalog records. In DR4, <code>gaia_source</code> is quality-selected and can use different models per source. A linked record can remain in the all-source tables.</p>
+        <details class="adql"><summary>Show the ADQL</summary><pre id="lineage-query"></pre></details>
+      </section>
+    </div>
+
+    <section aria-labelledby="checker-heading" class="section" id="checker">
+      <p class="eyebrow">Catalog lookup</p><h2 id="checker-heading">ID checker</h2>
+      <form id="check-form">
+        <label for="ids">Older-release source IDs or one SIMBAD name</label>
+        <textarea id="ids" rows="3" placeholder="Paste IDs separated by spaces, commas or newlines" required></textarea>
+        <button class="primary" type="submit">Check IDs</button>
+      </form>
+      <p id="check-status" class="muted" role="status"></p>
+      <div id="id-results" class="table-wrap"></div>
+      <div class="controls export" id="exports" hidden><button id="export-csv" type="button">CSV + provenance</button><button id="export-votable" type="button">VOTable + provenance</button><button id="samp" type="button">Send to TOPCAT / Aladin</button></div>
+      <p id="export-status" class="muted" role="status"></p>
+      <details class="adql"><summary>Show the ADQL</summary><pre id="check-query"></pre></details>
+      <details class="local">
+        <summary>Custom cone or local pack</summary>
+        <form id="cone-form"><label>RA (°)<input name="ra" type="number" min="0" max="359.999999" step="any" required></label><label>Dec (°)<input name="dec" type="number" min="-90" max="90" step="any" required></label><label>Radius (°)<input name="radius" type="number" min="0.000001" max="5" step="any" required></label><button type="submit">Get cone command</button></form>
+        <pre id="local-command"></pre>
+        <label id="drop" class="drop">Drop the six pack files here or choose files <input id="pack-files" type="file" multiple accept=".parquet,.json"></label>
+        <p id="drop-status" class="muted" role="status"></p>
+      </details>
+    </section>
+
+    <section aria-labelledby="sql-heading" class="section">
+      <div class="section-heading"><div><p class="eyebrow">Field database</p><h2 id="sql-heading">SQL console</h2></div><label>Saved queries <select id="saved"><option value="counts">Ticker counts</option><option value="events">Event classes</option><option value="traps">ID traps</option><option value="links">Link rows</option></select></label></div>
+      <form id="sql-form"><label for="sql">DuckDB SQL</label><textarea id="sql" rows="7" spellcheck="false"></textarea><button class="primary" type="submit" id="run" disabled>Run query</button></form>
+      <p id="sql-status" class="muted" role="status"></p><div id="sql-result" class="table-wrap"></div>
+      <details class="adql"><summary>Show the ADQL</summary><pre data-queries="all"></pre></details>
+    </section>
+
+    <section aria-labelledby="methods-heading" class="section" id="methods">
+      <div class="section-heading"><div><p class="eyebrow">Reproducibility</p><h2 id="methods-heading">Methods &amp; caveats</h2></div><button id="share" type="button" disabled>Share field</button></div>
+      <p id="method-copy">Fields use the published Gaia neighbourhood links and classify connected components. Sources enter the comparison when the component centroid lies in the selected cone. Pack extraction starts with five arcseconds of padding and follows links beyond the padded cone when necessary.</p>
+      <p class="caveat">The pull is Δ divided by the quadrature sum of the two reported errors. The releases share observations. Parallax can shift with calibration, the passbands differ, and a longer baseline can change estimated proper motions. Changed measurements alone don’t establish a physical cause.</p>
+      <p id="provenance" class="mono muted"></p><p id="share-status" class="muted" role="status"></p>
+      <details class="adql"><summary>Show the ADQL</summary><pre data-queries="all"></pre></details>
+    </section>
+  </main>
+  <footer class="mast"><a href="./" class="brand"><span aria-hidden="true">✦</span> Sourcefate</a><a href="https://www.cosmos.esa.int/web/gaia/data-release">ESA Gaia data releases ↗</a></footer>
+  <noscript><p class="status">Enable JavaScript to read and compare field packs.</p></noscript>
+</body>
+</html>

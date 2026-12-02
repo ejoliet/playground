@@ -30,10 +30,28 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
+      - name: Stage static sites
+        run: |
+          mkdir -p "$RUNNER_TEMP/playground-pages"
+          cp -a spacex-forecast/. "$RUNNER_TEMP/playground-pages/"
+          if jq -e '.default == "dr3-dr4" and (.available | index("dr3-dr4"))' sourcefate/fields/releases.json 2>/dev/null; then
+            test -s sourcefate/schema/gaiadr4.json
+            for field in beehive omega-cen ngp; do
+              pack="sourcefate/fields/dr3-dr4/$field"
+              for file in a.parquet b.parquet b_all.parquet links.parquet summary.json meta.json; do
+                test -s "$pack/$file"
+              done
+              jq -e '.pair == "dr3-dr4" and (.verifiedBindings.probable_match_reference | length > 0) and (.verifiedBindings.all_source_scope_reference | length > 0)' "$pack/meta.json"
+            done
+            target="$RUNNER_TEMP/playground-pages/sourcefate"
+            mkdir -p "$target"
+            cp -a sourcefate/{index.html,styles.css,favicon.svg,sw.js,LICENSE,src,fields,vendor} "$target/"
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: spacex-forecast
+          path: ${{ runner.temp }}/playground-pages
 
       - name: Deploy to GitHub Pages
         id: deployment
