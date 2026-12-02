@@ -2,7 +2,7 @@ export const savedQueries = {
   counts: `SELECT
   CAST(coalesce(sum(older_count), 0) AS BIGINT) AS a,
   CAST(coalesce(sum(newer_count), 0) AS BIGINT) AS b,
-  CAST(coalesce(sum(all_source_only), 0) AS BIGINT) AS "bAll",
+  CAST(coalesce(sum(all_source_only), 0) AS BIGINT) + (SELECT outside_link_scope FROM field_census) AS "bAll",
   CAST(coalesce(sum(trap_count), 0) AS BIGINT) AS id_trap,
   CAST(coalesce(count_if(event_class = 'kept'), 0) AS BIGINT) AS kept,
   CAST(coalesce(count_if(event_class = 'renumbered'), 0) AS BIGINT) AS renumbered,

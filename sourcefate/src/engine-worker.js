@@ -58,6 +58,15 @@ async function load({ a, b, bAll, links, meta, summary }) {
   if (queries[3].rows.length !== Number(queries[4].rows[0].total)) throw new Error('Pack has missing or duplicate link endpoints.');
   const catalog = Object.fromEntries(['a', 'b', 'bAll', 'links'].map((key, index) => [key, queries[index].rows]));
   const parts = analyze({ ...catalog, meta }, meta.cone, pairs[meta.pair].primary);
+  let censusPredicate = meta.linkScope === 'selected' ? 'TRUE' : 'FALSE';
+  if (meta.linkScope === 'selected' && meta.cone) {
+    const { ra, dec, radius } = meta.cone;
+    if (![ra, dec, radius].every(Number.isFinite)) throw new Error('Invalid field cone.');
+    censusPredicate = `sin(radians(dec)) * sin(radians(${dec})) +
+      cos(radians(dec)) * cos(radians(${dec})) * cos(radians(ra - (${ra}))) >= cos(radians(${radius}))`;
+  }
+  await connection.query(`CREATE VIEW field_census AS
+    SELECT count(*)::BIGINT AS outside_link_scope FROM b_all WHERE ${censusPredicate}`);
   const events = parts.map(part => ({
     component: part.key, event_class: part.kind,
     older_count: part.a.length, newer_count: part.b.filter(row => !row.demoted).length,

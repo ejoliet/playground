@@ -1,4 +1,4 @@
-import { $, showTicker } from './ticker.js';
+import { $, releaseStatus, showTicker } from './ticker.js';
 import { loadField } from './field.js';
 import { startEngine, savedQueries } from './engine.js';
 import { pairs } from './pairs/index.js';
@@ -13,7 +13,7 @@ import { archive, csv, save, sendSamp, votable } from './export.js';
 import { installTooltips, tooltip } from './tooltips.js';
 
 const flags = {
-  id_trap: 'Same ID exists in the newer release and is outside the primary-link result',
+  id_trap: 'The equal ID exists in the comparison scope and fails the primary-link rule',
   demoted: 'Linked source is present only in the all-source tables',
   no_pm: 'At least one link reports no proper-motion propagation',
   model_changed: 'The mapped astrometric model differs between releases',
@@ -109,6 +109,10 @@ function lineage(part, meta, releases) {
   }
   el('h3', `${palette[part.kind].mark} ${part.kind[0].toUpperCase() + part.kind.slice(1)}`, card);
   el('p', kindCopy[part.kind], card);
+  if (meta.linkScope === 'selected' && part.links.length) {
+    const accepted = part.links.filter(edge => edge.probable === true).length;
+    el('p', `${accepted} of ${part.links.length} candidate links meet ESA’s probable-match criteria.`, card);
+  }
   const ids = el('dl', null, card);
   ids.className = 'ids-pair';
   for (const [index, rows] of [part.a, part.b].entries()) {
@@ -154,7 +158,8 @@ function lineage(part, meta, releases) {
     const distance = el('abbr', `Position residual ${fmt(part.delta.angular_distance)} ${unit}`, residual);
     distance.title = columnTooltip(meta.columns?.links?.angular_distance);
     residual.append(' · ');
-    el('abbr', `Published release-to-release magnitude difference ${fmt(part.delta.magnitude_difference)}`, residual)
+    const magnitudeLabel = meta.linkScope === 'selected' ? 'Published G difference (DR4 − DR3)' : 'Published release-to-release magnitude difference';
+    el('abbr', `${magnitudeLabel} ${fmt(part.delta.magnitude_difference)}`, residual)
       .title = columnTooltip(meta.columns?.links?.magnitude_difference);
   }
   const query = [];
@@ -193,7 +198,7 @@ function decodedBrush(value) {
   return quantities.includes(key) && min < max ? { key, min, max } : null;
 }
 
-export async function startApp({ state, field, pair, summary, tours }) {
+export async function startApp({ state, field, pair, summary, tours, available }) {
   installTooltips();
   let parts = [], byKey = new Map(), byId = new Map(), ranked = [], data, database;
   let selected, kind, brush, hovered, hist, paintRibbon, overlay, loadNumber = 0;
@@ -299,7 +304,9 @@ export async function startApp({ state, field, pair, summary, tours }) {
       hovered = null;
       $('load-status').textContent = '';
       showTicker(summary, field, pair);
-      $('release-status').textContent = pair === 'dr2-dr3' ? 'Tour data · Gaia DR2 → DR3. DR4 field packs are pending archive and schema verification.' : 'Gaia DR3 → DR4 · archive-linked comparison';
+      $('release-status').textContent = releaseStatus(pair, available, data.fromDrop);
+      $('scope-caveat').hidden = data.meta.linkScope !== 'selected';
+      $('dr4-lineage-caveat').hidden = data.meta.linkScope !== 'selected';
       $('explorer').hidden = false;
       $('run').disabled = false;
       $('share').disabled = data.fromDrop;

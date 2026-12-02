@@ -10,6 +10,12 @@ export const readJSON = async url => {
   return response.json();
 };
 
+export function releaseStatus(pair, available, local = false) {
+  if (local) return 'Comparison from a local field pack.';
+  if (pair === 'dr3-dr4') return 'ESA’s neighbourhood links cover the selected catalogs. The all-source-only count is a separate cone census.';
+  return available.includes('dr3-dr4') ? 'Earlier Gaia release comparison.' : 'Gaia DR2 → DR3 tour. Released DR4 field packs are awaiting verification.';
+}
+
 export function showTicker(summary, field, pair) {
   const [older, newer] = pairs[pair].releases;
   $('field-heading').textContent = field.name;
@@ -62,8 +68,7 @@ async function start() {
     readJSON(new URL('../fields/releases.json', import.meta.url))]);
   const pair = releases.available.includes(state.pair) ? state.pair : releases.default;
   const field = tours.find(tour => tour.id === state.field) ?? tours[0];
-  const status = pair === 'dr2-dr3' ? 'Tour data · Gaia DR2 → DR3. DR4 field packs are pending archive and schema verification.' : '';
-  $('release-status').textContent = status;
+  $('release-status').textContent = releaseStatus(pair, releases.available);
   const releasePairs = [...new Set(releases.available)];
   if (releasePairs.length > 1) {
     const menu = document.createElement('select');
@@ -85,7 +90,7 @@ async function start() {
   showTicker(summary, field, pair);
   await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
   const { startApp } = await import('./app.js');
-  await startApp({ state, field, pair, summary, tours });
+  await startApp({ state, field, pair, summary, tours, available: releasePairs });
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});
 start().catch(error => { $('load-status').textContent = error.message; });

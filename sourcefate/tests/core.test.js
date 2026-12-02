@@ -78,3 +78,20 @@ test('Python package and JS pair definitions agree', async () => {
     assert.deepEqual({ releases, epochs, primary }, js);
   }
 });
+
+test('selected-catalog scope keeps all-source-only rows out of DR4 identity events', () => {
+  const a = [{ id: id(1) }, { id: id(2) }, { id: id(3) }];
+  const b = [{ id: id(10) }, { id: id(2) }, { id: id(3) }];
+  const bAll = [{ id: id(1), demoted: true }, { id: id(11), demoted: true }];
+  const links = [
+    { a_id: id(1), b_id: id(10), probable: true },
+    { a_id: id(2), b_id: id(2), probable: false },
+  ];
+  const data = { a, b, bAll, links, meta: { linkScope: 'selected' } };
+  const parts = analyze(data, null, 'verified-probable');
+  assert.equal(summarize(parts).appeared, 1);
+  assert.equal(summarize(parts).bAll, 0);
+  assert.ok(parts.every(part => part.traps.length === 0));
+  assert.throws(() => analyze({ ...data, links: [...links, { a_id: id(2), b_id: id(11) }] }, null, 'verified-probable'),
+    /missing endpoint/);
+});

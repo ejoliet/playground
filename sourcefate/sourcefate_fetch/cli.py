@@ -134,7 +134,11 @@ def write_pack(out, data, meta, parts, requested=None):
         directory = Path(tmp)
         for name, rows in data.items():
             parquet(directory / f"{name}.parquet", rows, cat.LINK_FIELDS if name == "links" else cat.SOURCE_FIELDS)
-        cat.write_json(directory / "summary.json", cat.summary(parts))
+        outside_scope = 0
+        if meta.get("linkScope") == "selected":
+            cone = meta["cone"]
+            outside_scope = sum(cone is None or cat.in_cone([row], cone) for row in data["b_all"])
+        cat.write_json(directory / "summary.json", cat.summary(parts, outside_scope))
         if requested is not None:
             by_id = {row["id"]: group for group in parts for row in group[1] if row["id"] in requested}
             with (directory / "ids.csv").open("w", newline="") as file:
@@ -176,7 +180,7 @@ def run(args, pair, endpoint):
     if args.mode == "field" and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,60}", args.id):
         raise ValueError("Use lowercase letters, digits and hyphens for the field ID.")
     tool_commit = version()
-    roles, columns = cat.validated_roles(pair, args.schema_dir, args.bindings)
+    roles, columns, bindings = cat.validated_roles(pair, args.schema_dir, args.bindings)
     requested = None
     if args.mode == "field":
         cone = get_cone(args, tap)
@@ -187,15 +191,18 @@ def run(args, pair, endpoint):
         seed = {"a": {row["id"]: row for row in cat.by_ids(tap, roles["a"], requested, "id", "requested older IDs", sync=True)}}
         cone = None
         out = args.out
-    data, same_ids = cat.extract(tap, roles, seed, sync=args.mode == "ids")
-    parts = list(cat.classifications(data, cone, same_ids, pair["primary"]))
+    selected_links_only = bindings is not None and bindings["link_scope"] == "selected"
+    data, same_ids = cat.extract(tap, roles, seed, sync=args.mode == "ids", selected_links_only=selected_links_only)
+    parts = list(cat.classifications(data, cone, same_ids, pair["primary"], selected_links_only=selected_links_only))
     meta = {"format": 1, "pair": pair["id"], "field": cone or {"id": "ids", "name": "ID lookup"},
             "cone": cone, "padding_arcsec": 5, "endpoint": endpoint, "generated_at": cat.utc(), "tool_commit": tool_commit,
             "queries": tap.log, "columns": columns, "roles": roles, "sameIds": same_ids}
     if requested is not None:
         meta["requestedIds"] = sorted(map(str, requested))
-    if args.bindings:
-        meta["verifiedBindings"] = cat.read_json(args.bindings)
+    if bindings is not None:
+        meta["verifiedBindings"] = bindings
+    if selected_links_only:
+        meta["linkScope"] = "selected"
     write_pack(out, data, meta, parts, requested)
 
 

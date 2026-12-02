@@ -41,7 +41,7 @@ jobs:
               for file in a.parquet b.parquet b_all.parquet links.parquet summary.json meta.json; do
                 test -s "$pack/$file"
               done
-              jq -e '.pair == "dr3-dr4" and (.verifiedBindings.probable_match_reference | length > 0) and (.verifiedBindings.all_source_scope_reference | length > 0)' "$pack/meta.json"
+              jq -e '.pair == "dr3-dr4" and .linkScope == "selected" and .verifiedBindings.link_scope == "selected" and (.verifiedBindings.probable_match_reference | length > 0) and (.verifiedBindings.all_source_scope_reference | length > 0)' "$pack/meta.json"
             done
             target="$RUNNER_TEMP/playground-pages/sourcefate"
             mkdir -p "$target"

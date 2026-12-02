@@ -47,8 +47,9 @@ export async function loadField(source) {
   const meta = fromDrop ? JSON.parse(new TextDecoder().decode(await file('meta.json'))) : await readJSON(new URL('meta.json', root));
   if (meta.format !== 1 || !meta.field?.name || !meta.sha256 || !Array.isArray(meta.queries)) throw new Error('Invalid Sourcefate pack metadata.');
   if (source.pair && meta.pair !== source.pair) throw new Error('Pack release pair mismatch.');
-  if (meta.pair === 'dr3-dr4' && (!meta.verifiedBindings?.probable_match_reference || !meta.verifiedBindings?.all_source_scope_reference)) {
-    throw new Error('DR4 pack requires reviewed link semantics.');
+  if (meta.pair === 'dr3-dr4' && (meta.linkScope !== 'selected' || meta.verifiedBindings?.link_scope !== 'selected'
+    || !meta.verifiedBindings?.probable_match_reference || !meta.verifiedBindings?.all_source_scope_reference)) {
+    throw new Error('DR4 pack requires the reviewed selected-catalog link scope.');
   }
   const names = [...packFiles, 'summary.json'];
   const files = await Promise.all(names.map(name => {

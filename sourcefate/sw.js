@@ -1,4 +1,4 @@
-const cacheName = 'sourcefate-v10';
+const cacheName = 'sourcefate-v11';
 const shell = ['./', './index.html', './styles.css', './favicon.svg', './fields/releases.json', './fields/tours.json',
   ...['ticker', 'state', 'app', 'field', 'engine', 'engine-worker', 'classify', 'delta', 'graph', 'palette', 'charts', 'export',
     'tooltips', 'pull-renderer', 'pairs/index', 'sky/blink', 'sky/webgl', 'sky/webgpu', 'sky/aladin'].map(name => './src/' + name + '.js')];

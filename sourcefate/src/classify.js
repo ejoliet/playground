@@ -6,7 +6,8 @@ export const flagNames = ['id_trap', 'demoted', 'no_pm', 'model_changed'];
 
 export function analyze(data, cone, rule) {
   if (!['nearest', 'verified-probable'].includes(rule)) throw new Error('Missing verified primary-link rule.');
-  const { result, newer } = components(data);
+  const catalog = data.meta?.linkScope === 'selected' ? { ...data, bAll: [] } : data;
+  const { result, newer } = components(catalog);
   for (const id of data.meta?.sameIds ?? []) newer.add(sourceId(id));
   return result.filter(part => insideCone(part, cone)).map(part => {
     const { a, b, links } = part;
@@ -30,6 +31,8 @@ export function analyze(data, cone, rule) {
       const candidates = primary.get(row.id) ?? [];
       // AIDEV-NOTE A tied nearest match cannot identify which equal-ID row is wrong.
       if (rule === 'nearest' && candidates.length > 1) return false;
+      // ESA's cuts can reject every candidate. A lack of positive evidence is not an ID trap.
+      if (rule === 'verified-probable' && !candidates.length) return false;
       return newer.has(row.id) && !candidates.some(edge => edge.b_id === row.id);
     }).map(row => row.id);
     const flags = [];

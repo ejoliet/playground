@@ -6,6 +6,7 @@ import re
 from datetime import datetime, timezone
 from importlib.resources import files
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ESA = "https://gea.esac.esa.int/tap-server/tap"
 ARI = "https://gaia.ari.uni-heidelberg.de/tap"
@@ -61,10 +62,23 @@ class Tap:
         from requests import Session
 
         class BoundedSession(Session):
-            def request(self, *args, **kwargs):
+            def request(self, method, url, **kwargs):
                 if kwargs.get("timeout") is None:
                     kwargs["timeout"] = (12, 75)
-                return super().request(*args, **kwargs)
+                response = super().request(method, url, **kwargs)
+                status = response.status_code
+                media_type = response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+                requested_path = urlsplit(url).path.rstrip("/")
+                if status == 429:
+                    response.close()
+                    raise OSError("TAP returned HTTP 429 (rate or job-queue limit). Retry after the service recovers.")
+                if status >= 500:
+                    response.close()
+                    raise OSError(f"TAP is unavailable (HTTP {status}).")
+                if status == 200 and media_type == "text/html" and requested_path.endswith(("/sync", "/async")):
+                    response.close()
+                    raise OSError("TAP returned an HTML page in place of a query response.")
+                return response
 
         self.endpoint = endpoint
         self.synchronous = synchronous
@@ -96,7 +110,7 @@ class Tap:
 
 
 def dump_schema(pair, tap, root):
-    root.mkdir(parents=True, exist_ok=True)
+    snapshots = {}
     for schema in pair["schemas"]:
         start = len(tap.log)
         tables = tap.query(f"SELECT table_name, description FROM TAP_SCHEMA.tables WHERE schema_name = '{schema}'",
@@ -111,8 +125,10 @@ def dump_schema(pair, tap, root):
                             f"{schema} columns", sync=True, maxrec=25_000)
         if not columns:
             raise ValueError(f"{schema} returned no qualified column metadata.")
-        write_json(root / (schema + ".json"), {"schema": schema, "tables": tables,
-                                                "columns": columns, "queries": tap.log[start:]})
+        snapshots[schema] = {"schema": schema, "tables": tables, "columns": columns, "queries": tap.log[start:]}
+    root.mkdir(parents=True, exist_ok=True)
+    for schema, snapshot in snapshots.items():
+        write_json(root / (schema + ".json"), snapshot)
 
 
 def validated_roles(pair, schema_root, bindings):
@@ -124,6 +140,7 @@ def validated_roles(pair, schema_root, bindings):
         for col in read_json(path)["columns"]:
             indexes.setdefault(col["table_name"].lower(), {})[col["column_name"].lower()] = col
     roles = pair.get("roles")
+    config = None
     if roles is None:
         if not bindings or not bindings.exists():
             raise ValueError("DR4 needs reviewed --bindings with roles and documented primary-link semantics.")
@@ -131,6 +148,8 @@ def validated_roles(pair, schema_root, bindings):
         roles = config["roles"]
         if not config.get("probable_match_reference") or not config.get("all_source_scope_reference") or "bAll" not in roles:
             raise ValueError("Document probable-match semantics and all-source coverage before enabling DR4.")
+        if config.get("link_scope") != "selected":
+            raise ValueError("DR4 bindings must set link_scope to selected, as documented in ESA DR4 §21.1.")
     metadata = {}
     for role in set(ROLE_FIELDS) & set(roles):
         binding = roles[role]
@@ -149,7 +168,7 @@ def validated_roles(pair, schema_root, bindings):
             metadata[role][alias] = indexes[table.lower()][column.lower()]
     if not {"a", "b", "links"} <= metadata.keys():
         raise ValueError("Bindings must include a, b, and links.")
-    return roles, metadata
+    return roles, metadata, config
 
 
 def source_query(binding, where):
@@ -214,13 +233,22 @@ def seed_cone(tap, roles, cone):
     return seed
 
 
-def extract(tap, roles, seed, *, sync=False):
+def equal_ids(tap, binding, ids, purpose, *, sync=False):
+    col = binding["columns"]["id"]
+    for batch in batches(ids, size=75 if sync else 500):
+        rows = tap.query(f"SELECT {col} AS sf_id FROM {binding['table']} WHERE {col} IN ({batch})", purpose, sync=sync)
+        yield from (row["sf_id"] for row in rows)
+
+
+def extract(tap, roles, seed, *, sync=False, selected_links_only=False):
     a = seed.get("a", {})
     b = seed.get("b", {})
     b_all = seed.get("bAll", {})
     # AIDEV-NOTE Expand the complete connected graph from the padded cone.
     # A link may cross both the comparison cone and its padding.
-    known_a, known_b = set(a), set(b) | set(b_all)
+    known_a, known_b = set(a), set(b)
+    if not selected_links_only:
+        known_b.update(b_all)
     checked_a, checked_b = set(), set()
     links = {}
     while (todo_a := known_a - checked_a) or known_b - checked_b:
@@ -239,33 +267,37 @@ def extract(tap, roles, seed, *, sync=False):
             raise ValueError("Expanded graph exceeds the pack budget. Select a smaller field or fewer IDs.")
     a.update((row["id"], row) for row in by_ids(tap, roles["a"], known_a - a.keys(), "id", "linked older records", sync=sync))
     b.update((row["id"], row) for row in by_ids(tap, roles["b"], known_b - b.keys(), "id", "linked newer selected records", sync=sync))
-    if "bAll" in roles:
+    if "bAll" in roles and not selected_links_only:
         missing = known_b - b.keys() - b_all.keys()
         b_all.update((row["id"], row) for row in by_ids(tap, roles["bAll"], missing, "id", "linked newer all-source records", sync=sync))
-    for id_ in b.keys() & b_all.keys():
+    selected_ids = b.keys() & b_all.keys()
+    if selected_links_only:
+        # AIDEV-NOTE Both DR4 tables can carry the same ID at different catalog positions.
+        selected_ids.update(equal_ids(tap, roles["b"], b_all.keys() - b.keys(),
+                                      "selected-table membership of all-source rows", sync=sync))
+    for id_ in selected_ids:
         del b_all[id_]
-    if known_a - a.keys() or known_b - b.keys() - b_all.keys():
-        raise ValueError("A link endpoint could not be fetched. Pack would be incomplete.")
-    for row in b_all.values():
-        row["demoted"] = True
+    available_b = b.keys() if selected_links_only else b.keys() | b_all.keys()
+    if known_a - a.keys() or known_b - available_b:
+        raise ValueError("A link endpoint could not be fetched in the verified link scope. Pack would be incomplete.")
+    if not selected_links_only:
+        for row in b_all.values():
+            row["demoted"] = True
     # Equal IDs can refer to a row far outside the cone, so query equality independently.
-    candidates = a.keys() - b.keys() - b_all.keys()
+    candidates = a.keys() - available_b
     same_ids = set()
-    for role in ("b", "bAll"):
+    for role in ("b",) if selected_links_only else ("b", "bAll"):
         if role in roles:
-            binding = roles[role]
-            for batch in batches(candidates - same_ids, size=75 if sync else 500):
-                col = binding["columns"]["id"]
-                rows = tap.query(f"SELECT {col} AS sf_id FROM {binding['table']} WHERE {col} IN ({batch})",
-                                 f"equal-ID existence ({role})", sync=sync)
-                same_ids.update(row["sf_id"] for row in rows)
+            same_ids.update(equal_ids(tap, roles[role], candidates - same_ids, f"equal-ID existence ({role})", sync=sync))
     return {"a": list(a.values()), "b": list(b.values()), "b_all": list(b_all.values()),
             "links": list(links.values())}, sorted(map(str, same_ids))
 
 
-def classifications(data, cone, same_ids, primary):
+def classifications(data, cone, same_ids, primary, *, selected_links_only=False):
     a = {row["id"]: row for row in data["a"]}
-    b = {row["id"]: row for row in data["b"] + data["b_all"]}
+    b = {row["id"]: row for row in data["b"]}
+    if not selected_links_only:
+        b.update((row["id"], row) for row in data["b_all"])
     links = {}
     for edge in data["links"]:
         links.setdefault(("a", edge["a_id"]), []).append(edge)
@@ -320,6 +352,8 @@ def classifications(data, cone, same_ids, primary):
                         continue
                 else:
                     candidates = [edge for edge in candidates if edge.get("probable") is True]
+                    if not candidates:
+                        continue
                 if not any(edge["b_id"] == row["id"] for edge in candidates):
                     traps.add(row["id"])
             yield kind, left, right, edges, traps
@@ -336,9 +370,10 @@ def in_cone(rows, cone):
     return dot >= math.hypot(*summed) * math.cos(math.radians(cone["radius"]))
 
 
-def summary(parts):
+def summary(parts, outside_link_scope=0):
     counts = dict.fromkeys(("a", "b", "bAll", "id_trap", "kept", "renumbered", "split",
                             "merged", "ambiguous", "vanished", "appeared"), 0)
+    counts["bAll"] = outside_link_scope
     for kind, left, right, _, traps in parts:
         counts[kind] += 1
         counts["a"] += len(left)

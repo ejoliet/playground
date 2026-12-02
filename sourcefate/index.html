@@ -65,6 +65,7 @@
         <p class="muted">Each ribbon represents a connected group of published links. Select a class to highlight it in the sky and measurement views.</p>
         <div class="plot-card" id="ribbon"></div>
         <p class="caveat" id="selection-summary" aria-live="polite"></p>
+        <p class="caveat" id="scope-caveat" hidden>ESA links cover the selected DR4 catalog. All-source-only records contribute to the cone census. Their identity across releases remains unassessed here.</p>
         <details class="adql"><summary>Show the ADQL</summary><pre data-queries="link closure"></pre></details>
       </section>
 
@@ -88,7 +89,7 @@
       <section aria-labelledby="lineage-heading" class="section" id="lineage">
         <div class="section-heading"><div><p class="eyebrow">Source inspection</p><h2 id="lineage-heading">Lineage card</h2></div><div class="controls"><button id="changed" type="button">Most changed</button><button id="previous" type="button" aria-label="Previous source">←</button><button id="next" type="button" aria-label="Next source">→</button></div></div>
         <div id="lineage-card" class="lineage"></div>
-        <p class="caveat">Changes describe the published catalog records. In DR4, <code>gaia_source</code> is quality-selected and can use different models per source. A linked record can remain in the all-source tables.</p>
+        <p class="caveat" id="dr4-lineage-caveat" hidden>DR4 uses per-source models in its quality-selected catalog. Its probable-match flag applies conservative position and photometry cuts. Several candidates can pass. Records outside the selected catalog may still be present in the all-source tables.</p>
         <details class="adql"><summary>Show the ADQL</summary><pre id="lineage-query"></pre></details>
       </section>
     </div>
