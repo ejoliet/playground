@@ -1,0 +1,9 @@
+{
+  "exact_changed": 260,
+  "exact_same": 4,
+  "js_equal": 1000,
+  "lookup_absent": 993,
+  "lookup_correct": 7,
+  "rounded_changed": 733,
+  "rounded_same": 3
+}

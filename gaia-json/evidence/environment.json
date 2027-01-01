@@ -1,0 +1,10 @@
+{
+  "python": "3.12.16",
+  "chromium": "158.0.8127.0",
+  "sqlite": "3.55.0",
+  "datasette": "1.0a48",
+  "playwright": "1.62.0",
+  "platform": "Linux",
+  "machine": "x86_64",
+  "input_sha256": "219b12a1cf953fe02988ac7bc6dbce29d2f179810891d498d9cef789392a68f4"
+}
