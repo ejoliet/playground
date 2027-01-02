@@ -1,0 +1,13 @@
+{
+  "exact_changed": 260,
+  "exact_same": 4,
+  "js_equal": 1000,
+  "late_string_absent": 993,
+  "late_string_correct": 7,
+  "lookup_absent": 993,
+  "lookup_correct": 7,
+  "original_token_correct": 1000,
+  "rounded_changed": 733,
+  "rounded_same": 3,
+  "sql_text_correct": 1000
+}

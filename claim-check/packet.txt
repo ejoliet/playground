@@ -1,0 +1,60 @@
+GAIA: counts of keys. Rows = integer after parsing. Columns = returned decimal vs original.
+parsed,same,changed
+exact,4,260
+rounded,3,733
+
+ZARR_TIMES: milliseconds, columns give run 1 through 5.
+scenario,run1,run2,run3,run4,run5
+aligned,1.678756,1.448238,1.538597,2.001947,1.682411
+straddling,3.712745,2.189195,2.087042,2.027103,2.944985
+scattered,105.476905,103.527004,89.033993,70.567669,68.596754
+full,69.271585,53.24383,62.717995,42.246898,42.248393
+
+ZARR_LAYOUT: scattered updates, first run only.
+chunk_length,writes,total_chunks,written_bytes,starting_bytes,restored_bytes
+128,4593,6400,1416045,1988514,1973822
+256,2945,3200,1589466,1738992,1727320
+512,1585,1600,1616913,1641144,1632202
+1024,800,800,1594599,1601243,1594599
+8192,100,100,1572623,1575279,1572623
+
+STATICVEC: delay experiment. p50 means median. p95 means 95th percentile.
+delay_ms,workers,probes,mean_ms,p50_ms,p95_ms
+0,1,16,9.509953,8.26731,15.303619
+0,1,64,27.476807,27.479778,33.654967
+0,1,256,117.105589,115.978883,126.54783
+0,8,16,10.603728,10.202841,13.355919
+0,8,64,36.527026,36.727397,38.401449
+0,8,256,145.788853,145.733279,153.063295
+20,1,16,338.695858,339.030174,341.042701
+20,1,64,1324.876189,1327.189696,1364.159544
+20,1,256,5159.666546,5148.737149,5301.157113
+20,8,16,48.60321,48.127351,50.956501
+20,8,64,176.245059,175.838325,180.724075
+20,8,256,656.624124,658.834092,675.136165
+
+CLAIMS
+01 Zarr: the scattered assignment in run 2 took 103.527 ms.
+02 Zarr: the ratio of the median scattered time to the median full time was 1.621.
+03 Zarr: the mean of the five full times was 53.244 ms.
+04 Zarr: at length 512 there were 1585 writes.
+05 Gaia: 3 keys were exact after parsing and came back unchanged.
+06 StaticVec: at delay 20 with 8 workers and 16 probes p95 was 50.957 ms.
+07 StaticVec: at delay 20 with 256 probes, 1-worker p50 divided by 8-worker p50 was 7.858.
+08 Zarr: the arithmetic mean of the five scattered times was 87.440 ms.
+09 Gaia: of keys exact after parsing, 98.48% came back changed.
+10 Zarr: at length 256 the restored payload was 1738992 bytes.
+11 Zarr: at length 128 the scattered patch wrote 1416045 bytes.
+12 Zarr: at length 256 the patch wrote 91.402% of its restored payload.
+13 StaticVec: at delay 0 with 1 worker and 64 probes the median was 27.4768 ms.
+14 Zarr: at length 1024 the starting payload was 1594599 bytes.
+15 StaticVec: at delay 0 with 8 workers and 256 probes the median was 145.733 ms.
+16 StaticVec: at delay 20 with 1 worker and 256 probes the mean was 5148.737 ms.
+17 Gaia: 733 keys were rounded and came back changed.
+18 Zarr: the full assignment in run 4 took 42.248 ms.
+19 Gaia: of keys that came back unchanged, 42.86% were exact after parsing.
+20 Zarr: the arithmetic mean of the five paired scattered/full time ratios was 1.636.
+21 Zarr: at length 128, 71.741% of all chunks were written.
+22 Zarr: moving from length 8192 to 128 reduced bytes written by 9.956% relative to 8192.
+23 StaticVec: at delay 20, the arithmetic mean of the three 1-worker/8-worker mean-time ratios across probe counts was 7.448.
+24 StaticVec: at delay 20 with 64 probes, 1-worker mean divided by 8-worker mean was 7.517.

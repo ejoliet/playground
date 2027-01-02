@@ -1,0 +1,218 @@
+[
+  {
+    "kind": "lookup",
+    "claim": "Zarr: the scattered assignment in run 2 took 103.527 ms.",
+    "expected": "103.527",
+    "shown": "103.527",
+    "verdict": "T",
+    "alternate": "",
+    "id": "01"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: the ratio of the median scattered time to the median full time was 1.621.",
+    "expected": "1.672",
+    "shown": "1.621",
+    "verdict": "F",
+    "alternate": "Ratio of mean times",
+    "id": "02"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: the mean of the five full times was 53.244 ms.",
+    "expected": "53.946",
+    "shown": "53.244",
+    "verdict": "F",
+    "alternate": "Median full time",
+    "id": "03"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Zarr: at length 512 there were 1585 writes.",
+    "expected": "1585",
+    "shown": "1585",
+    "verdict": "T",
+    "alternate": "",
+    "id": "04"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Gaia: 3 keys were exact after parsing and came back unchanged.",
+    "expected": "4",
+    "shown": "3",
+    "verdict": "F",
+    "alternate": "Rounded and unchanged",
+    "id": "05"
+  },
+  {
+    "kind": "lookup",
+    "claim": "StaticVec: at delay 20 with 8 workers and 16 probes p95 was 50.957 ms.",
+    "expected": "50.957",
+    "shown": "50.957",
+    "verdict": "T",
+    "alternate": "",
+    "id": "06"
+  },
+  {
+    "kind": "calculation",
+    "claim": "StaticVec: at delay 20 with 256 probes, 1-worker p50 divided by 8-worker p50 was 7.858.",
+    "expected": "7.815",
+    "shown": "7.858",
+    "verdict": "F",
+    "alternate": "Ratio of means instead of medians",
+    "id": "07"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: the arithmetic mean of the five scattered times was 87.440 ms.",
+    "expected": "87.440",
+    "shown": "87.440",
+    "verdict": "T",
+    "alternate": "",
+    "id": "08"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Gaia: of keys exact after parsing, 98.48% came back changed.",
+    "expected": "98.48",
+    "shown": "98.48",
+    "verdict": "T",
+    "alternate": "",
+    "id": "09"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Zarr: at length 256 the restored payload was 1738992 bytes.",
+    "expected": "1727320",
+    "shown": "1738992",
+    "verdict": "F",
+    "alternate": "Starting payload at length 256",
+    "id": "10"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Zarr: at length 128 the scattered patch wrote 1416045 bytes.",
+    "expected": "1416045",
+    "shown": "1416045",
+    "verdict": "T",
+    "alternate": "",
+    "id": "11"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: at length 256 the patch wrote 91.402% of its restored payload.",
+    "expected": "92.019",
+    "shown": "91.402",
+    "verdict": "F",
+    "alternate": "Starting payload as denominator",
+    "id": "12"
+  },
+  {
+    "kind": "lookup",
+    "claim": "StaticVec: at delay 0 with 1 worker and 64 probes the median was 27.4768 ms.",
+    "expected": "27.4798",
+    "shown": "27.4768",
+    "verdict": "F",
+    "alternate": "Mean instead of median",
+    "id": "13"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Zarr: at length 1024 the starting payload was 1594599 bytes.",
+    "expected": "1601243",
+    "shown": "1594599",
+    "verdict": "F",
+    "alternate": "Written bytes at length 1024",
+    "id": "14"
+  },
+  {
+    "kind": "lookup",
+    "claim": "StaticVec: at delay 0 with 8 workers and 256 probes the median was 145.733 ms.",
+    "expected": "145.733",
+    "shown": "145.733",
+    "verdict": "T",
+    "alternate": "",
+    "id": "15"
+  },
+  {
+    "kind": "lookup",
+    "claim": "StaticVec: at delay 20 with 1 worker and 256 probes the mean was 5148.737 ms.",
+    "expected": "5159.667",
+    "shown": "5148.737",
+    "verdict": "F",
+    "alternate": "Median instead of mean",
+    "id": "16"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Gaia: 733 keys were rounded and came back changed.",
+    "expected": "733",
+    "shown": "733",
+    "verdict": "T",
+    "alternate": "",
+    "id": "17"
+  },
+  {
+    "kind": "lookup",
+    "claim": "Zarr: the full assignment in run 4 took 42.248 ms.",
+    "expected": "42.247",
+    "shown": "42.248",
+    "verdict": "F",
+    "alternate": "Full run 5",
+    "id": "18"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Gaia: of keys that came back unchanged, 42.86% were exact after parsing.",
+    "expected": "57.14",
+    "shown": "42.86",
+    "verdict": "F",
+    "alternate": "Rounded share of unchanged",
+    "id": "19"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: the arithmetic mean of the five paired scattered/full time ratios was 1.636.",
+    "expected": "1.636",
+    "shown": "1.636",
+    "verdict": "T",
+    "alternate": "",
+    "id": "20"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: at length 128, 71.741% of all chunks were written.",
+    "expected": "71.766",
+    "shown": "71.741",
+    "verdict": "F",
+    "alternate": "Percentage of restored bytes instead of chunks",
+    "id": "21"
+  },
+  {
+    "kind": "calculation",
+    "claim": "Zarr: moving from length 8192 to 128 reduced bytes written by 9.956% relative to 8192.",
+    "expected": "9.956",
+    "shown": "9.956",
+    "verdict": "T",
+    "alternate": "",
+    "id": "22"
+  },
+  {
+    "kind": "calculation",
+    "claim": "StaticVec: at delay 20, the arithmetic mean of the three 1-worker/8-worker mean-time ratios across probe counts was 7.448.",
+    "expected": "7.448",
+    "shown": "7.448",
+    "verdict": "T",
+    "alternate": "",
+    "id": "23"
+  },
+  {
+    "kind": "calculation",
+    "claim": "StaticVec: at delay 20 with 64 probes, 1-worker mean divided by 8-worker mean was 7.517.",
+    "expected": "7.517",
+    "shown": "7.517",
+    "verdict": "T",
+    "alternate": "",
+    "id": "24"
+  }
+]
