@@ -1,0 +1,42 @@
+{
+  "core": {
+    "simon": "https://simonwillison.net/atom/everything/",
+    "hn": "https://news.ycombinator.com/rss"
+  },
+  "ai-math": {
+    "hf": "https://huggingface.co/papers",
+    "math-co": "https://rss.arxiv.org/atom/math.CO",
+    "conjectures": "git google-deepmind/formal-conjectures"
+  },
+  "systems": {
+    "systems-papers": "https://rss.arxiv.org/atom/cs.DB+cs.DC+cs.DS",
+    "aws": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "cloudflare": "https://blog.cloudflare.com/rss/",
+    "duckdb-blog": "https://duckdb.org/feed.xml",
+    "duckdb": "tags duckdb/duckdb v[0-9]*",
+    "arrow": "tags apache/arrow apache-arrow-[0-9]*",
+    "iceberg": "tags apache/iceberg apache-iceberg-*",
+    "zarr": "tags zarr-developers/zarr-python v[0-9]*"
+  },
+  "archives": {
+    "archive-papers": "https://rss.arxiv.org/atom/astro-ph.IM+cs.DL",
+    "ivoa": "git ivoa-std/{TAP,ADQL,ObsCore,DataLink} (rotate standards)",
+    "pyvo": "tags astropy/pyvo v[0-9]*",
+    "astropy": "tags astropy/astropy v[0-9]*",
+    "lsdb": "tags astronomy-commons/lsdb v[0-9]*"
+  },
+  "experimental": {
+    "lobsters": "https://lobste.rs/",
+    "queue": "https://queue.acm.org/",
+    "morning-paper": "https://blog.acolyer.org/",
+    "lemire": "https://lemire.me/blog/",
+    "evans": "https://jvns.ca/",
+    "sqlite": "https://sqlite.org/forum/",
+    "clickhouse": "https://clickhouse.com/blog",
+    "arrow-issues": "https://api.github.com/repos/apache/arrow/issues?state=open&per_page=10",
+    "polars": "tags pola-rs/polars *",
+    "mathoverflow": "https://mathoverflow.net/",
+    "erdos": "https://www.erdosproblems.com/",
+    "usenix": "https://www.usenix.org/publications"
+  }
+}
