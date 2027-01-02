@@ -1,0 +1,16 @@
+{
+  "n": 819200,
+  "corrections": 8192,
+  "signal_seed": 42,
+  "target_sha256": "d08e0459a1edd1305533137dc6267ca4bac22e750a871aa8591ba7440cad44ad",
+  "dtype": "<f4",
+  "python": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "concurrency": 10,
+  "packages": {
+    "zarr": "3.5.0",
+    "numpy": "2.3.5",
+    "numcodecs": "0.18.0"
+  }
+}

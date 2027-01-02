@@ -1,0 +1,5 @@
+aligned         15743 bytes. Median 1.679 ms, range 1.448 to 2.002 ms
+straddling      31486 bytes. Median 2.189 ms, range 2.027 to 3.713 ms
+scattered     1572623 bytes. Median 89.034 ms, range 68.597 to 105.477 ms
+full          1572623 bytes. Median 53.244 ms, range 42.247 to 69.272 ms
+PASS: 20 main rows, 4 layout controls. All match the recorded target.
